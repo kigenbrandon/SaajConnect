@@ -62,7 +62,7 @@ VITE_SUPABASE_URL=https://your-project.supabase.co
 VITE_SUPABASE_ANON_KEY=your-supabase-anon-key
 ```
 
-Use the project URL and anon key from your Supabase project settings. These values are used by the browser-side contact form; never put a Supabase service-role key in the frontend.
+Use the project URL and anon key from your Supabase project settings for production submissions; never put a Supabase service-role key in the frontend. Local development sends form submissions to the local API instead and does not require these values.
 
 ### Start the development server
 
@@ -72,9 +72,11 @@ npm run dev
 
 Open the local URL printed by Vite, usually `http://localhost:5173`.
 
+For local form testing, also run the API app on port `3000`. Vite proxies `POST /api/contact` to `http://127.0.0.1:3000/api/contact` with a JSON body containing `name`, `email`, `phone`, `enquiry_type`, and `message`. Any 2xx response displays the form's success state. Production builds continue to submit enquiries to Supabase.
+
 ## Supabase setup
 
-The contact form inserts submissions into `public.contact_enquiries`. Apply the migration in [`supabase/migrations`](supabase/migrations) to your Supabase project before using the form.
+In production, the contact form inserts submissions into `public.contact_enquiries`. Apply the migration in [`supabase/migrations`](supabase/migrations) to your Supabase project before using the form.
 
 The migration enables row-level security and permits anonymous and authenticated visitors to **insert** enquiries. It does not grant browser access to read, update, or delete submissions. Manage enquiries through a trusted, protected workflow.
 
